@@ -92,3 +92,12 @@ The AI initially assumed special and specialEndsAt were stored at the top level 
     • Changed: Modified the order status display to use clear labels and visual indicators for each stage, such as Pending, Preparing, Ready for Pickup, and Complete. So, the order progress easier for users to understand.
     • Rejected: Fetching order data only once using `getDocs()` because it would not automatically reflect status changes made by the vendor. I preferred using real-time listeners to keep the order information up to date.
 - One thing the AI got wrong and how I fixed it: The AI initially suggested setting up the Firestore `onSnapshot()` listener without properly cleaning it up when the component unmounted. This could cause unnecessary listeners and duplicate updates when navigating between pages. I fixed this by returning the unsubscribe function inside the `useEffect()` cleanup so that the listener is removed when the component unmounts or the order ID changes.
+
+## Week 8
+- Tool(s): Gemini
+- What I asked for: Help writing Vitest unit/component tests, extracting pure countdown logic for Feature 5 (Daily special with countdown).
+- What I kept, changed or rejected, and why:
+    • Kept: Testing `formatCountdown()` using `vi.useFakeTimers()` in Vitest.
+    • Changed: Kept `getTimeRemaining()` inside `DailySpecial.jsx` so the existing live component behavior remained untouched while moving the pure countdown formatting logic (`formatCountdown`) into `src/features.js` for unit testing.
+    • Rejected: Rewriting `DailySpecial.jsx`'s UI timer display format (`HH:MM:SS`) to match the test string format (`2 h 5 min`), because keeping the live second-by-second clock in the UI gave better feedback to users while `formatCountdown()` handled the unit-tested summary string.
+- One thing the AI got wrong and how I fixed it: When separating `DailySpecial.jsx` and `src/features.js`, `formatCountdown()` in `src/features.js` initially called `getTimeRemaining()` without having it defined in that file, causing a `ReferenceError: getTimeRemaining is not defined` when running `npm run test:run`. I fixed this by adding the pure `getTimeRemaining()` and `toEndMillis()` helper functions directly inside `src/features.js` so all 11 Vitest tests passed.

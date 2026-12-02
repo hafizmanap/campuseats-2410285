@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import CartProvider from "./context/CartProvider.jsx";
 import Layout from "./components/Layout.jsx";
@@ -11,10 +12,12 @@ import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import RoleRoute from "./components/RoleRoute.jsx";
-import SeedPage from "./pages/SeedPage.jsx";
 import BecomeVendorPage from "./pages/BecomeVendorPage.jsx";
-import DashboardPage from "./pages/DashboardPage.jsx";
-import AdminPage from "./pages/AdminPage.jsx";
+
+// delete the normal imports of these three pages, and use:
+const DashboardPage = lazy(() => import("./pages/DashboardPage.jsx"));
+const AdminPage = lazy(() => import("./pages/AdminPage.jsx"));
+const SeedPage = lazy(() => import("./pages/SeedPage.jsx"));
 
 function App() {
     return (
@@ -42,11 +45,10 @@ function App() {
                                 <Route path="admin" element={<AdminPage />} />
                             </Route>
                             {import.meta.env.DEV && (
-                                <Route element={<RoleRoute roles={["admin"]} />}>
+                                <Route element={<RoleRoute roles={["admin"]} />} >
                                     <Route path="seed" element={<SeedPage />} />
                                 </Route>
                             )}
-
                             <Route path="*" element={<NotFoundPage />} />
                         </Route>
                     </Routes>
