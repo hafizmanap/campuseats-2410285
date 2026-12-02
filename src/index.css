@@ -447,6 +447,7 @@ a.card:hover {
     text-decoration: underline;
 }
 
+
 /* Week 11: offline-first */
 .offline-banner {
     background: #fff4e0;
@@ -481,6 +482,21 @@ a.card:hover {
     }
     .container {
         padding: 1rem;
+    }
+    .daily-special-card {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 1rem;
+    }
+    .photo-special {
+        width: 100%;
+        height: 200px;
+        margin: 0;
+        order: -1;
+    }
+    .daily-special-card .btn {
+        width: 100%;
     }
 }
 
@@ -571,4 +587,33 @@ a.card:hover {
 }
 .error {
     border-left: 4px solid #b3261e;
+}
+
+/* Login password field */
+.password-field {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 2.8rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0.3rem;
+}
+
+.password-toggle:hover {
+    color: var(--green);
 }

@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 function MenuItemCard({ item, onAdd }) {
     const available = item.available !== false;
 
@@ -26,4 +28,4 @@ function MenuItemCard({ item, onAdd }) {
     );
 }
 
-export default MenuItemCard;
+export default memo(MenuItemCard);

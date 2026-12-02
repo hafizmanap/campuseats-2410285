@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { authErrorMessage } from "../authErrors.js";
 
@@ -7,10 +8,11 @@ function LoginPage() {
     const { login, loginWithGoogle } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const goTo = location.state?.from ?? "/"; // where the guest was going
+    const goTo = location.state?.from ?? "/";
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
 
@@ -19,7 +21,6 @@ function LoginPage() {
         setError("");
         setBusy(true);
         try {
-            // TODO 3: await login(email, password), then navigate(goTo, { replace: true })
             await login(email, password);
             navigate(goTo, { replace: true });
         } catch (err) {
@@ -32,7 +33,6 @@ function LoginPage() {
     async function handleGoogle() {
         setError("");
         try {
-            // TODO 4: same as TODO 3, but await loginWithGoogle()
             await loginWithGoogle();
             navigate(goTo, { replace: true });
         } catch (err) {
@@ -48,18 +48,37 @@ function LoginPage() {
                 <input
                     id="email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
                 />
                 <label htmlFor="password">Password</label>
-                <input
-                    id="password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
+                <div className="password-field">
+                    <input
+                        id="password"
+                        type={showPassword ? "text" : "password"}
+                        autoComplete="current-password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                    />
+                    <button
+                        type="button"
+                        className="password-toggle"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        aria-label={
+                            showPassword ? "Hide password" : "Show password"
+                        }
+                        aria-pressed={showPassword}
+                    >
+                        {showPassword ? (
+                            <EyeOff size={20} />
+                        ) : (
+                            <Eye size={20} />
+                        )}
+                    </button>
+                </div>
                 {error && (
                     <p className="field-error" role="alert">
                         {error}
