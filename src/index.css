@@ -447,7 +447,6 @@ a.card:hover {
     text-decoration: underline;
 }
 
-
 /* Week 11: offline-first */
 .offline-banner {
     background: #fff4e0;
@@ -616,4 +615,60 @@ a.card:hover {
 
 .password-toggle:hover {
     color: var(--green);
+}
+
+/* Week 9: install action and narrow-phone header layout. */
+
+.install-button {
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 8px;
+    padding: 0.35rem 0.7rem;
+    color: var(--green);
+    background: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+@media (max-width: 390px) {
+    .header {
+        align-items: flex-start;
+    }
+
+    .nav {
+        width: 100%;
+        gap: 0.45rem 0.75rem;
+    }
+
+    .nav a,
+    .nav .user-name,
+    .nav button {
+        font-size: 0.88rem;
+    }
+
+    .daily-special-card {
+        min-width: 0;
+    }
+
+    .daily-special-card > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Lab 9 B1: the header wraps on a 390 px phone screen */
+@media (max-width: 600px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+    }
+    .nav {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        font-size: 0.95rem;
+    }
+    .container {
+        padding: 1rem;
+    }
 }

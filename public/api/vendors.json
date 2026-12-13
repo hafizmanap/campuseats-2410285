@@ -5,6 +5,7 @@
         "location": "Mahallah Ali, Block C",
         "openHours": "8:00 - 11:00 pm",
         "iconUrl": "https://i.ibb.co/YsnzM7j/photo-2026-11-26-14-59-17.jpg",
+        "isOpen": true,
         "dailySpecial": {
             "id": "2410285-special",
             "name": "Nova Sambal Chicken Bowl",
@@ -15,7 +16,7 @@
             "popular": true,
             "available": true,
             "special": true,
-            "specialEndsAt": "2026-12-03T22:00:00+08:00"
+            "specialEndsAt": "2026-12-31T22:00:00+08:00"
         },
         "menu": [
             {

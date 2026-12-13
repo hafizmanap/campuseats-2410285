@@ -108,3 +108,13 @@ One benefit is that components can be reused in different parts of the applicati
   - **Rejected:** I decided not to change the countdown display in `DailySpecial.jsx` from `HH:MM:SS` to the test format of `2 h 5 min`. I wanted to keep the live countdown because it gives users a continuously updated timer, while `formatCountdown()` is used for the summary format in unit tests.
 - **One thing the AI got wrong and how I fixed it:**
   When I separated the countdown logic between `DailySpecial.jsx` and `src/features.js`, the `formatCountdown()` function initially called `getTimeRemaining()` without defining it inside `src/features.js`. This caused a `ReferenceError: getTimeRemaining is not defined` when I ran `npm run test:run`. I fixed this by adding the `getTimeRemaining()` and `toEndMillis()` helper functions directly inside `src/features.js`. After making the changes, I ran the tests again and all 11 Vitest tests passed.
+
+
+## Week 9
+- **Tool(s):** ChatGPT.
+- **What I asked for:** I asked ChatGPT to setup the PWA manifest, service worker, and code adjustment on `HomePage.jsx`.
+- **What I kept, changed or rejected, and why:**
+  - **Kept:** I retained the existing Daily Special component and Firestore countdown implementation rather than replacing the feature.
+  - **Changed:** I added the PWA manifest, production-only service-worker registration, install-prompt hook, and the manifest shortcut that scrolls to Today's Special. I also added the required no-cache hosting header for `/sw.js`.
+  - **Rejected:** I rejected unnecessary chnages and unrelated components to prevent CampusEats functionality is broken.
+- **One thing the AI got wrong and how I fix it:** Initially, the AI suggest replacement code for existing components in `HomePage.jsx`, which could affect the features that was previously implemented. So, I fixed it by revieing the original source code to ensure the update does not disrupt the functionality.

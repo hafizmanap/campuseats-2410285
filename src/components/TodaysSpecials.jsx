@@ -6,7 +6,7 @@ function TodaysSpecials({ vendors }) {
     );
 
     return (
-        <section>
+        <section id="daily-specials">
             <h2 className="section-title">Today&apos;s specials</h2>
 
             {withSpecials.length === 0 ? (

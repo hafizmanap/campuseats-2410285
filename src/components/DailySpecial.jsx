@@ -1,11 +1,8 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router";
 import useCart from "../hooks/useCart.js";
 import { useAuth } from "../hooks/useAuth.js";
-import {
-    toEndMillis,
-    formatCountdown,
-} from "../features.js";
+import { toEndMillis, formatCountdown } from "../features.js";
 
 function getTimeRemaining(endMillis) {
     if (!endMillis) return null;
@@ -22,10 +19,13 @@ function getTimeRemaining(endMillis) {
     return { days, hours, minutes, seconds };
 }
 
-function DailySpecial({ special, endsAt, vendor, hideWhenExpired=false }) {
+function DailySpecial({ special, endsAt, vendor, hideWhenExpired = false }) {
     const { user } = useAuth();
     const location = useLocation();
     const { addToCart } = useCart();
+    const [params] = useSearchParams();
+    const isShortcutOpen = params.get("special") === "1";
+    const sectionRef = useRef(null);
 
     // Check explicit endsAt prop first, then fall back to special.specialEndsAt
     const rawEndsAt = endsAt ?? special?.specialEndsAt;
@@ -36,6 +36,15 @@ function DailySpecial({ special, endsAt, vendor, hideWhenExpired=false }) {
     const [timeRemaining, setTimeRemaining] = useState(() =>
         getTimeRemaining(endMillis),
     );
+
+    useEffect(() => {
+        if (isShortcutOpen && sectionRef.current) {
+            sectionRef.current.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+            });
+        }
+    }, [isShortcutOpen]);
 
     useEffect(() => {
         if (!user || !endMillis) {
@@ -52,9 +61,13 @@ function DailySpecial({ special, endsAt, vendor, hideWhenExpired=false }) {
         return () => clearInterval(intervalId);
     }, [user, endMillis]);
 
+    const highlightStyle = isShortcutOpen
+        ? { outline: "2px solid #00685e" }
+        : undefined;
+
     if (!user) {
         return (
-            <section className="card">
+            <section ref={sectionRef} style={highlightStyle} className="card">
                 <p className="tag">Today&apos;s Special</p>
                 <h2>Today&apos;s special</h2>
                 <p className="muted">Login to see today&apos;s special.</p>
@@ -67,7 +80,11 @@ function DailySpecial({ special, endsAt, vendor, hideWhenExpired=false }) {
                 <Link
                     className="btn"
                     to="/login"
-                    state={{ from: location.pathname }}
+                    state={{
+                        from: isShortcutOpen
+                            ? "/?special=1"
+                            : location.pathname,
+                    }}
                 >
                     Login
                 </Link>
@@ -81,7 +98,7 @@ function DailySpecial({ special, endsAt, vendor, hideWhenExpired=false }) {
         if (hideWhenExpired) return null;
 
         return (
-            <section className="card">
+            <section ref={sectionRef} style={highlightStyle} className="card">
                 <p className="tag">Today&apos;s Special</p>
                 <h2>Today&apos;s special for {displayName}</h2>
                 <h3>{special.name}</h3>
@@ -101,11 +118,16 @@ function DailySpecial({ special, endsAt, vendor, hideWhenExpired=false }) {
                 vendorId: vendor.id,
                 vendorName: vendor.name,
                 vendorOwnerUid: vendor.ownerUid ?? null,
+                vendorPhotoUrl: vendor.photoUrl ?? null,
             }
         : special;
 
     return (
-        <section className="card row daily-special-card">
+        <section
+            ref={sectionRef}
+            style={highlightStyle}
+            className="card row daily-special-card"
+        >
             <div>
                 <p className="tag">Today&apos;s Special</p>
                 <h2>Today&apos;s special for {displayName}</h2>
@@ -133,10 +155,7 @@ function DailySpecial({ special, endsAt, vendor, hideWhenExpired=false }) {
             </div>
 
             {special.photoUrl ? (
-                <img
-                    src={special.photoUrl}
-                    className="photo-special"
-                />
+                <img src={special.photoUrl} className="photo-special" />
             ) : (
                 <div className="thumb" aria-hidden="true">
                     {special.name.charAt(0)}

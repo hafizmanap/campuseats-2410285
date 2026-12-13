@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router";
 import useVendors from "../hooks/useVendors.js";
 import VendorCard from "../components/VendorCard.jsx";
 import TodaysSpecials from "../components/TodaysSpecials.jsx";
@@ -5,7 +7,19 @@ import { Loading, ErrorMessage } from "../components/Status.jsx";
 
 function HomePage() {
     const { vendors, loading, error, reload } = useVendors();
+    const location = useLocation();
 
+    useEffect(() => {
+        if (
+            new URLSearchParams(location.search).get("special") === "1" &&
+            !loading
+        ) {
+            document
+                .getElementById("daily-specials")
+                ?.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [location.search, loading]);
+    
     if (loading) return <Loading />;
     if (error) return <ErrorMessage message={error} onRetry={reload} />;
     if (vendors.length === 0) {
